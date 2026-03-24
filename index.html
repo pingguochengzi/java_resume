@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>钱文静 · Java后端工程师 · 技术个人站</title>
+    <!-- 引入字体 & 图标库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0f1a;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;   /* 严格一屏，无整体滚动 */
+            color: #eef2fb;
+            position: relative;
+        }
+
+        /* ========= 科技感动态背景 ========= */
+        .tech-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 100, 200, 0.08), rgba(0, 0, 0, 0.4) 80%);
+            z-index: 0;
+        }
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-orb {
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(0, 180, 255, 0.2), transparent 70%);
+            filter: blur(90px);
+            top: -20vh;
+            right: -20vw;
+            animation: floatGlow 14s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            100% { transform: translate(-5%, 5%) scale(1.2); opacity: 0.7; }
+        }
+
+        /* 主面板三栏容器 */
+        .dashboard {
+            position: relative;
+            z-index: 10;
+            width: 96vw;
+            max-width: 1600px;
+            height: 94vh;
+            margin: 3vh auto;
+            background: rgba(8, 14, 26, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.35);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 180, 255, 0.3);
+            display: grid;
+            grid-template-columns: 1fr 1.8fr 1.3fr;
+            gap: 1rem;
+            padding: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        /* 公共列样式 */
+        .col {
+            background: rgba(12, 20, 32, 0.55);
+            backdrop-filter: blur(8px);
+            border-radius: 1.6rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 1.4rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: all 0.25s ease;
+            box-shadow: inset 0 0 20px rgba(0, 200, 255, 0.02), 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .col::-webkit-scrollbar {
+            width: 5px;
+        }
+        .col::-webkit-scrollbar-track {
+            background: #0a121f;
+            border-radius: 10px;
+        }
+        .col::-webkit-scrollbar-thumb {
+            background: #0ff;
+            border-radius: 10px;
+            box-shadow: 0 0 5px cyan;
+        }
+
+        /* 标题风格 */
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #aaffff, #3cc9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border-bottom: 2px solid cyan;
+            padding-bottom: 6px;
+            width: fit-content;
+        }
+        .section-title i {
+            color: #0ff;
+            font-size: 1.2rem;
+            text-shadow: 0 0 8px cyan;
+        }
+
+        /* 左侧卡片 (个人经历) */
+        .info-card {
+            background: rgba(0, 30, 40, 0.4);
+            border-left: 4px solid #0ff;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            margin-bottom: 1.2rem;
+            transition: 0.2s;
+        }
+        .info-card:hover {
+            background: rgba(0, 255, 255, 0.08);
+            transform: translateX(5px);
+            border-left-width: 6px;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+        }
+        .info-card .title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #bbf0ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-card .sub {
+            font-size: 0.75rem;
+            color: #90b0d0;
+            margin: 6px 0 4px;
+        }
+        .info-card .desc {
+            font-size: 0.85rem;
+            color: #c9e2ff;
+        }
+        .badge-tech {
+            background: rgba(0, 255, 255, 0.12);
+            border: 1px solid cyan;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #b7ffff;
+            display: inline-block;
+            margin-right: 6px;
+            margin-bottom: 8px;
+        }
+        .skill-group {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .contact-line i {
+            width: 28px;
+            color: cyan;
+        }
+
+        /* 时间线布局 (中间项目) */
+        .timeline {
+            position: relative;
+            padding-left: 1.2rem;
+        }
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 12px;
+            width: 2px;
+            background: linear-gradient(to bottom, cyan, #2f6f9f, cyan);
+            box-shadow: 0 0 8px cyan;
+        }
+        .timeline-node {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.6rem;
+        }
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 12px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #0a1428;
+            border: 2px solid cyan;
+            box-shadow: 0 0 12px cyan;
+            z-index: 2;
+            transition: 0.2s;
+            animation: pulseDot 2s infinite;
+        }
+        @keyframes pulseDot {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.4), 0 0 8px cyan; }
+            50% { box-shadow: 0 0 0 6px rgba(0, 255, 255, 0.2), 0 0 18px cyan; }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0), 0 0 8px cyan; }
+        }
+
+        .project-card {
+            background: rgba(0, 20, 35, 0.7);
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .project-card:hover {
+            border-color: cyan;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: translateY(-3px) scale(1.01);
+            background: rgba(0, 40, 55, 0.8);
+        }
+        .project-date {
+            font-size: 0.7rem;
+            color: #3cc9ff;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .project-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f0fcff, #7fd9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.6rem;
+        }
+        .tech-stack-mini {
+            font-size: 0.7rem;
+            color: #93d4ff;
+            margin: 8px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .stat-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .stat-badge {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #0ff;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            backdrop-filter: blur(4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stat-badge i {
+            color: cyan;
+        }
+
+        /* 右侧AI对话区域 */
+        .ai-container {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #bbf5ff;
+        }
+        .coze-frame-wrapper {
+            flex: 1;
+            width: 100%;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 255, 0.6);
+            box-shadow: 0 0 30px rgba(0, 200, 255, 0.3);
+            transition: all 0.3s;
+            background: #010a14;
+            min-height: 540px;
+        }
+        .coze-frame-wrapper:hover {
+            border-color: #ff55ff;
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.7), 0 0 20px #ff66ff80;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: none;
+            background: #030b14;
+        }
+
+        /* 适配滚动&一屏 */
+        @media (max-width: 1100px) {
+            .dashboard {
+                grid-template-columns: 1fr 1.7fr 1.2fr;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+        }
+        .java-icon {
+            color: #f89820;
+            filter: drop-shadow(0 0 6px #f8a020);
+        }
+        .highlight-text {
+            font-family: monospace;
+            background: #0f212e;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+        }
+        .footer-note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 12px;
+            color: #6f8fb2;
+        }
+    </style>
+</head>
+<body>
+<div class="tech-bg"></div>
+<div class="grid-overlay"></div>
+<div class="glow-orb"></div>
+
+<div class="dashboard">
+    <!-- 左侧：个人经历 (教育 / 专业技能 / 荣誉 / 社团) -->
+    <div class="col">
+        <div style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 12px;">
+            <i class="fas fa-code" style="font-size: 2.2rem; color: #0ff; text-shadow: 0 0 12px cyan;"></i>
+            <div>
+                <h1 style="font-size: 1.7rem; font-weight: 800; background: linear-gradient(135deg, #fff, #0ff); -webkit-background-clip: text; background-clip: text; color: transparent;">钱文静</h1>
+                <div style="font-size: 0.8rem;"><i class="fas fa-map-marker-alt" style="color: cyan;"></i> 南京邮电大学 · 双一流硕士 | Java后端实习</div>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="title"><i class="fas fa-envelope"></i> 联系方式</div>
+            <div class="desc contact-line"><i class="fas fa-phone-alt"></i> 17391010489</div>
+            <div class="desc contact-line"><i class="fas fa-envelope"></i> 2198442815@qq.com</div>
+            <div class="desc contact-line"><i class="fab fa-github"></i> Al简历: <a href="#" style="color:#0ff;">https://pingguochengzi.github.io/resume/</a></div>
+        </div>
+
+        <div class="section-title"><i class="fas fa-graduation-cap"></i> 教育背景</div>
+        <div class="info-card">
+            <div class="title">南京邮电大学 (双一流) · 电子信息 硕士</div>
+            <div class="sub">2024.09 – 2027.06 | GPA: 前2.3%</div>
+            <div class="desc">深度学习、分布式系统、高级数据库、算法设计与分析</div>
+        </div>
+        <div class="info-card">
+            <div class="title">南京邮电大学 · 电子信息工程 本科</div>
+            <div class="sub">2020.09 – 2024.06 | GPA: 前15%</div>
+            <div class="desc">数据结构、计算机网络、操作系统、Java程序设计</div>
+        </div>
+
+        <div class="section-title"><i class="fas fa-trophy"></i> 荣誉奖项</div>
+        <div class="info-card">
+            <div class="skill-group">
+                <span class="badge-tech">🏆 国家奖学金</span>
+                <span class="badge-tech">🏅 华为杯数学建模国二</span>
+                <span class="badge-tech">📚 研究生学业一等奖</span>
+                <span class="badge-tech">⭐ 国家励志奖学金(3次)</span>
+                <span class="badge-tech">🎯 优秀研究生</span>
+            </div>
+        </div>
+
+        <div class="section-title"><i class="fas fa-laptop-code"></i> 专业技能</div>
+        <div class="info-card">
+            <div class="title"><i class="fab fa-java java-icon"></i> Java核心栈</div>
+            <div class="skill-group">
+                <span class="badge-tech">SpringBoot</span>
+                <span class="badge-tech">SpringCloudAlibaba</span>
+                <span class="badge-tech">MyBatis</span>
+                <span class="badge-tech">JVM调优</span>
+                <span class="badge-tech">多线程/并发</span>
+                <span class="badge-tech">Redis</span>
+                <span class="badge-tech">RocketMQ</span>
+                <span class="badge-tech">MySQL</span>
+                <span class="badge-tech">分布式锁</span>
+                <span class="badge-tech">设计模式</span>
+            </div>
+            <div class="desc" style="margin-top: 8px;">熟悉索引优化、缓存穿透/击穿、消息可靠投递、高并发系统设计</div>
+        </div>
+
+        <div class="section-title"><i class="fas fa-cogs"></i> 社团&组织</div>
+        <div class="info-card">
+            <div class="title"><i class="fas fa-users"></i> 通信学院党支部组织委员</div>
+            <div class="sub">2024.09 – 至今</div>
+        </div>
+        <div class="info-card">
+            <div class="title"><i class="fas fa-chalkboard-teacher"></i> 科协多媒体部讲师</div>
+            <div class="sub">2021 – 2022 | Java入门讲座</div>
+        </div>
+        <div class="footer-note">
+            <i class="fas fa-microchip"></i> 追求极致的后端架构 & 高并发工程
+        </div>
+    </div>
+
+    <!-- 中间: 项目经历 时间线倒序 (最新项目在上) -->
+    <div class="col">
+        <div class="section-title"><i class="fas fa-code-branch"></i> 项目经历 · 时间线</div>
+        <div class="timeline">
+            <!-- 项目1: 智能共享停车管理系统 (2025.11-2026.01) 高并发核心 -->
+            <div class="timeline-node">
+                <div class="project-card">
+                    <div class="project-date"><i class="far fa-calendar-alt"></i> 2025.11 – 2026.01</div>
+                    <div class="project-name">智能共享停车管理系统 <span style="font-size: 0.7rem; background: #0f4a5a; padding: 2px 10px; border-radius: 20px;">高并发实战</span></div>
+                    <div class="tech-stack-mini"><i class="fas fa-cubes"></i> SpringBoot · Redis · RocketMQ · MySQL · Lua · Sa-Token</div>
+                    <div class="stat-group">
+                        <span class="stat-badge"><i class="fas fa-chart-line"></i> QPS提升4倍</span>
+                        <span class="stat-badge"><i class="fas fa-database"></i> 数据库负载↓90%</span>
+                        <span class="stat-badge"><i class="fas fa-bolt"></i> 响应 <50ms</span>
+                        <span class="stat-badge"><i class="fas fa-lock"></i> 原子化车位预占</span>
+                    </div>
+                    <div class="desc" style="margin-top: 8px; font-size: 0.8rem;">
+                        🔹 Redis+Lua脚本原子车位预占 + RocketMQ异步削峰，防止超额分配。<br>
+                        🔹 延迟消息释放超时车位，替代数据库轮询，释放资源效率提升。<br>
+                        🔹 布隆过滤器+空对象缓存防穿透，热点预热+随机TTL保证高并发查询稳定性。<br>
+                        🔹 Redisson分布式锁 + MySQL乐观锁双层保障签到支付一致性，RBAC权限模型。
+                    </div>
+                </div>
+            </div>
+            <!-- 项目2: 高速列车轴承智能故障诊断系统 (2025.09-2025.10) 突出AI+工程融合 -->
+            <div class="timeline-node">
+                <div class="project-card">
+                    <div class="project-date"><i class="far fa-calendar-alt"></i> 2025.09 – 2025.10</div>
+                    <div class="project-name">高速列车轴承智能故障诊断系统 <span style="font-size: 0.7rem;">AI+工业物联网</span></div>
+                    <div class="tech-stack-mini"><i class="fas fa-brain"></i> ResNet50 · LSTM · XGBoost · CORAL迁移学习 · PSO</div>
+                    <div class="stat-group">
+                        <span class="stat-badge"><i class="fas fa-chart-simple"></i> AUC > 0.96</span>
+                        <span class="stat-badge"><i class="fas fa-microchip"></i> 推理时间 <0.5s</span>
+                        <span class="stat-badge"><i class="fas fa-chart-line"></i> 准确率提升至92%+</span>
+                    </div>
+                    <div class="desc" style="margin-top: 8px; font-size: 0.8rem;">
+                        🔹 多源振动信号预处理(时域/频域/时频域特征) + CORAL迁移学习解决跨工况小样本。<br>
+                        🔹 ResNet50+LSTM+XGBoost+CatBoost多模型融合，PSO超参数寻优，提高分类精度。<br>
+                        🔹 实时推理优化，支持工业运维部署，显著降低误报率。
+                    </div>
+                </div>
+            </div>
+            <!-- 简历还涉及其他项目可补充，保持真实性，但再加一个亮点(例如商城秒杀系统)但简历中只有两个项目，为了更丰满且不虚构，可以写一个研究/实验室项目，但为了尊重简历内容，不加虚构。但简历已有两个高质量项目，足够展现能力。同时可在时间线下附加技术博客/GitHub -->
+        </div>
+        <!-- 技术标签附加 -->
+        <div style="margin-top: 1rem; background: rgba(0, 255, 255, 0.05); border-radius: 1rem; padding: 12px; text-align: center; border: 1px dashed cyan;">
+            <i class="fas fa-dharmachakra" style="color:cyan;"></i> 高并发·分布式·微服务  |  <i class="fab fa-java"></i> 深入JVM与并发调优
+        </div>
+    </div>
+
+    <!-- 右侧: AI对话 + Coze智能体嵌入 使用指定链接修改样式风格 -->
+    <div class="col" style="padding: 1rem 0.8rem 1rem 0.8rem;">
+        <div class="ai-container">
+            <div class="ai-header">
+                <i class="fas fa-robot" style="font-size: 1.5rem; filter: drop-shadow(0 0 6px cyan);"></i>
+                <span style="font-weight: 700;">AI 后端助手 · 智能答疑</span>
+                <i class="fas fa-comment-dots" style="margin-left: auto; color: cyan;"></i>
+            </div>
+            <div class="coze-frame-wrapper" style="height: calc(100% - 40px); min-height: 540px;">
+                <iframe 
+                    src="https://www.coze.cn/store/agent/7620775443343343650?bot_id=true" 
+                    style="width: 100%; height: 100%; min-height: 540px; border-radius: 1rem;"
+                    frameborder="0" 
+                    allow="microphone">
+                </iframe>
+            </div>
+            <div class="footer-note" style="margin-top: 12px;">
+                <i class="fas fa-bolt" style="animation: pulse 1.5s infinite;"></i> 实时AI对话 | Java技术栈交流
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes pulse {
+        0% { opacity: 0.5; text-shadow: 0 0 2px cyan; }
+        100% { opacity: 1; text-shadow: 0 0 10px cyan; }
+    }
+    .fa-bolt {
+        display: inline-block;
+        animation: softPulse 1.2s infinite alternate;
+    }
+    @keyframes softPulse {
+        from { text-shadow: 0 0 0px cyan; }
+        to { text-shadow: 0 0 10px #0ff, 0 0 5px magenta; }
+    }
+    /* 确保右侧 iframe 自适应不溢出 */
+    .coze-frame-wrapper {
+        display: flex;
+        flex-direction: column;
+    }
+    iframe {
+        min-height: 0;
+        flex: 1;
+    }
+    /* 整体一屏隐藏溢出 */
+    .dashboard {
+        max-height: 94vh;
+    }
+</style>
+</body>
+</html>
